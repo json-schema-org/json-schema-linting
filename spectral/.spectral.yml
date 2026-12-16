@@ -4,4 +4,5 @@ extends:
   - ./rules/id-at-root.spectral.yml
   - ./rules/incompatible-type-validations.spectral.yml
   - ./rules/if-then-else.spectral.yml
+  - ./rules/contains-bounds.spectral.yml
   - ./rules/unknown-format.spectral.yml

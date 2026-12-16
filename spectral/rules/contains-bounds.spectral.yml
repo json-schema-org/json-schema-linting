@@ -1,0 +1,41 @@
+rules:
+  contains-bounds-require-contains:
+    description: 'The `minContains` and `maxContains` keywords are ignored without an adjacent `contains` keyword.'
+    severity: error
+    resolved: false
+    given: $
+    then:
+      function: schema
+      functionOptions:
+        allErrors: true
+        schema:
+          dependencies:
+            minContains: [contains]
+            maxContains: [contains]
+          # Follow subschemas, leaving instance data in examples, const and default alone.
+          # Array-valued items in draft 2019-09 also contain subschemas.
+          items: { $ref: '#' }
+          properties:
+            allOf: &schemaList
+              items: { $ref: '#' }
+            anyOf: *schemaList
+            oneOf: *schemaList
+            prefixItems: *schemaList
+            items: { $ref: '#' }
+            properties: &schemaMap
+              additionalProperties: { $ref: '#' }
+            patternProperties: *schemaMap
+            dependentSchemas: *schemaMap
+            $defs: *schemaMap
+            definitions: *schemaMap
+            additionalProperties: { $ref: '#' }
+            additionalItems: { $ref: '#' }
+            unevaluatedProperties: { $ref: '#' }
+            unevaluatedItems: { $ref: '#' }
+            propertyNames: { $ref: '#' }
+            contains: { $ref: '#' }
+            not: { $ref: '#' }
+            if: { $ref: '#' }
+            then: { $ref: '#' }
+            else: { $ref: '#' }
+            contentSchema: { $ref: '#' }
