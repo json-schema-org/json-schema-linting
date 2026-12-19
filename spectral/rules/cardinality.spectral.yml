@@ -1,0 +1,40 @@
+rules:
+  all-of-needs-multiple-schemas:
+    description: allOf with fewer than two schemas is redundant
+    message: "{{property}} must contain at least two schemas"
+    severity: error
+    given: $..allOf
+    then:
+      function: length
+      functionOptions:
+        min: 2
+
+  any-of-needs-multiple-schemas:
+    description: anyOf with fewer than two schemas is redundant
+    message: "{{property}} must contain at least two schemas"
+    severity: error
+    given: $..anyOf
+    then:
+      function: length
+      functionOptions:
+        min: 2
+
+  one-of-needs-multiple-schemas:
+    description: oneOf with fewer than two schemas is redundant
+    message: "{{property}} must contain at least two schemas"
+    severity: error
+    given: $..oneOf
+    then:
+      function: length
+      functionOptions:
+        min: 2
+
+  singleton-enum-use-const:
+    description: A single enum value should be expressed with const
+    message: "{{property}} must contain at least two values; use const for one value"
+    severity: error
+    given: $..enum
+    then:
+      function: length
+      functionOptions:
+        min: 2
